@@ -10,6 +10,9 @@ on:
 
 jobs:
   run-custom-build:
+    # release assets are published with GITHUB_TOKEN, so this run needs write access to contents
+    permissions:
+      contents: write
     uses: ./.github/workflows/flutter-build.yml
     secrets: inherit
     with:
