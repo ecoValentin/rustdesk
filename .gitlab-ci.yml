@@ -74,6 +74,9 @@ linux-x86_64:
     VCPKG_BINARY_SOURCES: "clear;files,$CI_PROJECT_DIR/.vcpkg-cache,readwrite"
     VCPKG_FORCE_SYSTEM_BINARIES: "1"
     CARGO_INCREMENTAL: "0"
+    # the shared k8s runner OOM-killed the full fat-LTO release link; fewer jobs + thin LTO fit
+    CARGO_BUILD_JOBS: "2"
+    CARGO_PROFILE_RELEASE_LTO: "thin"
     DEB_ARCH: amd64
   cache:
     key: linux-x64-v1
