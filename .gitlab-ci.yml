@@ -85,7 +85,7 @@ linux-x86_64:
       libxdo-dev libxfixes-dev libssl-dev meson libdrm-dev libegl1-mesa-dev libgles2-mesa-dev autoconf automake
       libtool bison flex tar
     - apt-get remove -y libopus-dev || true
-    - python3 -m pip install --quiet "cmake==3.31.6" && hash -r && cmake --version
+    - python3 -m pip install --quiet "cmake==4.3.0" && hash -r && cmake --version
     # vcpkg (pinned like upstream)
     - mkdir -p .vcpkg-cache
     - git clone -q https://github.com/microsoft/vcpkg "$VCPKG_ROOT" && git -C "$VCPKG_ROOT" checkout -q "$VCPKG_COMMIT_ID"
