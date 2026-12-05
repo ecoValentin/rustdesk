@@ -1,0 +1,9 @@
+{
+  "_comment": "Baked into the client at build time. mode=default: user may change in Settings. mode=lock: fixed, Settings cannot change it.",
+  "mode": "default",
+  "rendezvous_server": "rust2.eco-it.at:21216",
+  "relay_server": "rust2.eco-it.at:21217",
+  "api_server": "http://rust2.eco-it.at:21114",
+  "key": "trwIZWMYQuVTDY2XYlSeWxMBhRzDSyLGBfXI2MSf74I=",
+  "extra_settings": {}
+}
