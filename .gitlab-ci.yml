@@ -119,10 +119,10 @@ linux-x86_64:
     # k8s runner checks out with umask 0000 (mode 777); dpkg-deb rejects 777 maintainer scripts
     - umask 022 && chmod -R go-w res && chmod 0755 res/DEBIAN/p* && ls -l res/DEBIAN
     - umask 022 && python3 ./build.py --flutter --skip-cargo
-    - for name in rustdesk*??.deb; do mv "$name" "${name%%.deb}-x86_64-eco-it.deb"; done
-    - dpkg-deb -I rustdesk-*-x86_64-eco-it.deb | head -20
+    - for name in rustdesk-*.deb; do v="${name#rustdesk-}"; v="${v%%-*}"; v="${v%.deb}"; mv "$name" "rustdesk-eco-it-${v}-linux-x64.deb"; done
+    - dpkg-deb -I rustdesk-eco-it-*-linux-x64.deb | head -20
   artifacts:
-    name: rustdesk-linux-x86_64-eco-it
+    name: rustdesk-eco-it-linux-x64
     expire_in: 90 days
     paths:
-      - rustdesk-*-x86_64-eco-it.deb
+      - rustdesk-eco-it-*-linux-x64.deb
