@@ -3,7 +3,7 @@
   "mode": "default",
   "rendezvous_server": "rust2.eco-it.at:21216",
   "relay_server": "rust2.eco-it.at:21217",
-  "api_server": "http://rust2.eco-it.at:21114",
+  "api_server": "https://rust2.eco-it.at",
   "key": "trwIZWMYQuVTDY2XYlSeWxMBhRzDSyLGBfXI2MSf74I=",
   "extra_settings": {}
 }
