@@ -1,0 +1,20 @@
+name: Custom client build
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag the installers are attached to"
+        type: string
+        default: "custom"
+
+jobs:
+  run-custom-build:
+    # release assets are published with GITHUB_TOKEN, so this run needs write access to contents
+    permissions:
+      contents: write
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: ${{ inputs.tag }}
