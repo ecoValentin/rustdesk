@@ -2995,6 +2995,13 @@ impl LoginConfigHandler {
             let other_server_key = self.get_option("other-server-key");
             if !other_server_key.is_empty() && key.is_empty() {
                 self.other_server = Some((real_id.to_owned(), server.to_owned(), other_server_key));
+            } else if key.is_empty() {
+                // eco-it: our servers share one key, so <id>@<server> without ?key= uses the
+                // client's own (built-in) key instead of sending an empty one.
+                let own_key = Config::get_option("key");
+                if !own_key.is_empty() {
+                    self.other_server = Some((real_id.to_owned(), server.to_owned(), own_key));
+                }
             }
         }
 
